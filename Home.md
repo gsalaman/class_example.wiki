@@ -24,4 +24,4 @@ typedef enum
   DIR_WEST
 } dir_type;
 ```
-If you need a refresher on enums, click here.
+If you need a refresher on enums, click [here](https://github.com/gsalaman/class_example/wiki/Enum-Refresher).
