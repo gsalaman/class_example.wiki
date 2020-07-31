@@ -25,3 +25,45 @@ typedef enum
 } dir_type;
 ```
 If you need a refresher on enums, click [here](https://github.com/gsalaman/class_example/wiki/Enum-Refresher).
+
+Next, we're going to populate the `public` section of the class with the pieces of the class we're going to let the users touch.  Here's the whole class definition, with both public and private definitions:
+```
+class Car
+{
+  public:
+    Car( void );
+    Car( dir_type );
+    void turnLeft( void );
+    void turnRight( void );
+    void speedUp( void );
+    void slowDown( void );
+    int getSpeed( void );
+    dir_type getDir( void );
+
+  private:
+    dir_type _currentDir;
+    int      _currentSpeed;
+    int      _maxSpeed;
+};
+```
+Note that by defining a class we're defining a `type` that can be instantiated later.  In this example, we've defined a `Car`, which can then be used just like someone would use an `int`...except it has different properties.
+
+## Methods
+In our class definition, we've told the user what the public methods are, but we haven't defined those methods yet.  You can define them inline, but we're going to do that separately below the class.  We're gonna start with a special method called the "constructor".  This is the method that gets called whenever someone instantiates a version of our class.  In the Car class, we have two constructors....we'll start with the one that has no parameters:
+```
+/*==========================================
+ * Default Constructor
+ * 
+ * Sets default values for direction, speed, and max speed.
+ ==========================================*/
+Car::Car( void )
+{
+  _currentDir = DIR_NORTH;
+  _currentSpeed = 0;
+  _maxSpeed = 65;
+}
+```
+All methods start with the name of the class, and then the function follows that and two colons...and the constructor *also* shares the name of the class.  Put another way, `Car::Car` tells the program that this is a constructor for the Car class.
+
+This constructor is pretty simple...it takes no parmeters, and sets all the internal (private) variables to known values.
+
