@@ -65,5 +65,55 @@ Car::Car( void )
 ```
 All methods start with the name of the class, and then the function follows that and two colons...and the constructor *also* shares the name of the class.  Put another way, `Car::Car` tells the program that this is a constructor for the Car class.
 
-This constructor is pretty simple...it takes no parmeters, and sets all the internal (private) variables to known values.
+This constructor is pretty simple...it takes no parmeters, and sets all the internal (private) variables to known values.  
+
+We also have a second constructor...one that takes an initial starting direction:
+```
+/*=========================================
+ * Car::Car (dir_type)
+ * 
+ * This constructor creates a car object pointed in the specified direciton.
+ ==========================================*/
+Car::Car( dir_type init_direction )
+{
+  _currentDir = init_direction;
+  _currentSpeed = 0;
+  _maxSpeed = 65;
+}
+```
+Note that this constructor takes one parameter: our initial direction.
+
+Having two functions with different parameter lists is called **overloading**.  The compiler will match the function call with the proper parameter types, and call that version of the function.
+
+Next, we'll fill out the rest of the methods.  Here's one example...you can look at the source code for the rest.
+```
+
+/*==========================================
+ * Public Method:  Car::speedUp
+ * 
+ * This method increases the car's internal speed by 5 until it reaches
+ *  a cap.
+ ============================================*/
+void Car::speedUp( void )
+{
+  Serial.print("Speeding up --> ");
+
+  _currentSpeed = _currentSpeed + 5;
+  if (_currentSpeed >= _maxSpeed) 
+  {
+    _currentSpeed = _maxSpeed;
+    Serial.print("Hit max speed:  ");
+    Serial.println(_currentSpeed);
+  }
+  else
+  {
+    Serial.print("New Speed = ");
+    Serial.println(_currentSpeed);
+  }
+  
+}
+```
+One thing to note:  we didn't have to specify "return type" for the constructor...it returns an instance of the class.  For the rest of the methods, we *do* need to specify return type.  This one doesn't return anything, so we use void.
+
+## Using our "Car" Class
 
