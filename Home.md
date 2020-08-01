@@ -116,4 +116,72 @@ void Car::speedUp( void )
 One thing to note:  we didn't have to specify "return type" for the constructor...it returns an instance of the class.  For the rest of the methods, we *do* need to specify return type.  This one doesn't return anything, so we use void.
 
 ## Using our "Car" Class
+We can instantiate variables of the "Car" class anywhere we would normally use variables...and their type is "Car" rather than "int" or "float" or "char" etc.  For example, we can define two local variables at the top of setup:
+```
+void setup() 
+{
+  Car tesla;
+  Car toyota(DIR_EAST);
+```
+This gives us one car named `tesla` that uses the default constructor, and another named `toyota` that uses our overloaded constructor.
 
+To call methods for these class instance variables, we use the "dot" notation, eg: `tesla.getDir()`.  Here's the full example, from setup:
+```
+void setup() 
+{
+  Car tesla;
+  Car toyota(DIR_EAST);
+
+  Serial.begin(9600);
+
+  Serial.print("Tesla starting direction: ");
+  Serial.println(tesla.getDir());
+  Serial.print("Toyota starting direction: ");
+  Serial.println(toyota.getDir());
+  
+  
+  tesla.speedUp();
+  toyota.turnRight();
+```
+...which yields the following serial output:
+```
+Tesla starting direction: 0
+Toyota starting direction: 1
+Speeding up --> New Speed = 5
+Turned Right.  New dir = 2
+```
+One note:  our speedUp/slowDown and turn methods don't give us some indication of *which* car is speeding up or slowing down.  **Exercise for the reader:** how would you modify our class to give some indication of which car it was?
+
+### Class pointers, New, and Delete
+Another way we can use the class is with pointers.  Look at the following line above setup:
+```
+Car *audi;
+```
+This creates a pointer to a Car type...but doesn't actually make a car (yet).  Since this pointer is outside of our functions, it's a global variable.
+
+Inside of setup, we create an instance of a car class with the `new` keyword, and set our pointer `audi` to point at it.  
+```
+  audi = new Car(DIR_SOUTH);
+```
+In this example, we're making a new instance of a Car, calling the overloaded constructor to set it's direction to DIR_SOUTH, and setting our global `audi` pointer to that Car instance.
+
+To access it, we use the arrow notation (`->`).  Check out the following code in `loop()`:
+```
+void loop() 
+{
+  if (audi->getSpeed() < 25)
+  {
+    audi->speedUp();
+  }
+```
+We're using the method `getSpeed` to check the audi's speed, and accellerating ONLY if we're below 25.
+
+To continue our function, we'll then turn right, and print out the new direction.
+```
+  audi->turnRight();
+  Serial.print("The Audi is now going ");
+  Serial.println(getDirString(audi->getDir()));
+  delay(2000);
+```
+Note we're using a table-driven approach to print out a human-readable direction...you can read more about that here.
+  
