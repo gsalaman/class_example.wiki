@@ -20,3 +20,4 @@ Any arduino sketch that uses our class will need to `#include` this header file.
 
 
 # Source File
+The source file will contain all of our method implementations.
