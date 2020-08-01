@@ -75,3 +75,9 @@ Let's break down that last Serial.println:
 * Working outwards, the next call is `getDirString`, and it uses that dir_type returned from getDir to return a pointer to a character.
 * Finally, `Serial.println()` takes that char * and sends it to our serial debugger.
 
+This all yeilds a serial debug output like this:
+```
+Turned Right.  New dir = 0
+The Audi is now going North
+```
+The first line is from the `turnRight()` method, and the sencod is created by our 2 serial prints.
