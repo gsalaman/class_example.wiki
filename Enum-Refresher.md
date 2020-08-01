@@ -80,4 +80,4 @@ This all yeilds a serial debug output like this:
 Turned Right.  New dir = 0
 The Audi is now going North
 ```
-The first line is from the `turnRight()` method, and the sencod is created by our 2 serial prints.
+The first line is from the `turnRight()` method, and the second is created by our 2 serial prints.
