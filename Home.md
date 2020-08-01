@@ -183,5 +183,5 @@ To continue our function, we'll then turn right, and print out the new direction
   Serial.println(getDirString(audi->getDir()));
   delay(2000);
 ```
-Note we're using a table-driven approach to print out a human-readable direction...you can read more about that here.
+Note we're using a table-driven approach to print out a human-readable direction...you can read more about that [here](https://github.com/gsalaman/class_example/wiki/Enum-Refresher#advanced-concept--table-driven-string-names-for-enums).
   
