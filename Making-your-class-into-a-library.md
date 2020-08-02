@@ -1,3 +1,4 @@
+This page assumes you've already worked through the class basics found [here](https://github.com/gsalaman/class_example/wiki)
 # Intro
 To make this class into a library, we need to split it up into a couple files:
 * the **source** file (.cpp) contains the implementation of our class.
